@@ -80,7 +80,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; marg
 .shot { break-inside: avoid; margin: 0 0 22px; position: relative; background: #fff; padding: 10px; border: 2px solid var(--ink); border-radius: 6px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(var(--r, 0deg)); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
 .shot:hover { transform: rotate(0) translateY(-4px); }
 .shot img { width: 100%; height: auto; border-radius: 2px; }
-.label { position: absolute; left: 18px; bottom: 18px; background: var(--honey); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 14px; transform: rotate(-3deg); }
+.label { position: absolute; left: 14px; bottom: 14px; background: var(--honey); border-radius: 6px; padding: 4px 10px; font-weight: 800; font-size: 13px; transform: rotate(-3deg); pointer-events: none; }
 .label.pink { background: var(--pink); color: #fff; }
 
 /* gallery */
@@ -115,9 +115,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; marg
 .boards p { grid-column: 1 / -1; margin: 0; color: #f1d6e4; }
 .big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .tag { background: var(--paper); color: var(--ink); border: 2.5px solid #000; border-radius: 20px; padding: 26px 24px 24px; box-shadow: 6px 6px 0 var(--pink); transform: rotate(var(--r, 0deg)); transition: transform .3s; }
-.tag:hover { transform: rotate(0) translateY(-4px); }
 .tag h3 { font-size: 30px; color: var(--fig); }
-.tag .price { display: inline-block; margin: 10px 0 12px; padding: 4px 12px; background: var(--honey); border: 2px solid var(--ink); border-radius: 10px; font: 800 22px/1.2 var(--sans); white-space: nowrap; }
+.tag .price { display: inline-block; margin: 10px 0 12px; padding: 2px 8px; background: var(--honey); border-radius: 4px; font: 800 22px/1.2 var(--sans); white-space: nowrap; }
 .tag p { margin: 0 0 8px; font-size: 16px; }
 .tag .best { color: var(--muted); font-size: 14.5px; margin: 0; }
 .small { margin-top: 22px; color: #f1d6e4; font-size: 15px; }
@@ -197,7 +196,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; marg
 .logo .sparkle .s3 { width: .26em; height: .26em; right: .3em; bottom: -.22em; }
 
 /* serving sourdough add-on */
-.dough { padding-top: clamp(48px, 6vw, 72px); padding-bottom: 0; }
+.dough { padding-top: clamp(56px, 7vw, 88px); padding-bottom: clamp(56px, 7vw, 88px); }
 .dough-card { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; max-width: 900px; margin: 0 auto; background: #fff3df; border: 2.5px solid var(--ink); border-radius: 24px; padding: clamp(22px, 3vw, 34px); box-shadow: 6px 6px 0 var(--ink); }
 .loaf { width: 100%; max-width: 170px; margin: 8px auto 0; transform: rotate(-5deg); }
 .dough-kicker { margin: 0 0 8px; font-weight: 800; color: var(--pink-deep); }
@@ -207,8 +206,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; marg
 .dough-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 6px 0 18px; font-weight: 700; font-size: 19px; }
 .dough-price b { font: 400 34px/1 var(--display); color: var(--pink); }
 .dough-price span { color: var(--muted); font-size: 15px; font-weight: 600; }
-.crusts { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
-.crusts li { padding: 8px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 800; font-size: 15px; }
+.crusts { display: flex; flex-wrap: wrap; gap: 4px 0; list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 16px; color: var(--ink); }
+.crusts li { padding: 0; }
+.crusts li:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--pink); font-weight: 800; }
 
 @media (max-width: 640px) { .dough-card { grid-template-columns: 1fr; } .loaf { max-width: 120px; margin: 0; } }
 
@@ -217,7 +217,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; marg
 .dip-head b { font: 400 24px/1.1 var(--display); color: var(--fig); }
 .dip-head span { font-weight: 800; color: var(--pink-deep); }
 .dip p { margin: 6px 0 12px; color: var(--muted); font-size: 16px; }
-.dip-list li { background: #fff; font-size: 14px; padding: 6px 14px; }
+.dip-list { font-size: 15px; }
 
 
 .dough-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: -4px 0 18px; padding: 0; font-weight: 800; font-size: 15px; color: var(--fig); }

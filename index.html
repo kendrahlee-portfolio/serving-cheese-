@@ -12,13 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://servingcheese.com/images/serving-cheese-social.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FoodEstablishment","name":"serving cheese","url":"https://servingcheese.com/","image":"https://servingcheese.com/images/serving-cheese-social.png","logo":"https://servingcheese.com/images/serving-cheese-logo.png","description":"Themed cheese and charcuterie boards and grazing tables for parties around DC, Northern Virginia, and Maryland.","servesCuisine":"Charcuterie","areaServed":["Washington, DC","Northern Virginia","Maryland"],"founder":{"@type":"Person","name":"Kendra Lee","url":"https://www.kendrahlee.com/"},"sameAs":["https://www.instagram.com/servingcheese/","https://www.kendrahlee.com/","https://social-lee.com"]}  const track = document.querySelector('.love-track');
-  if (track && track.children.length > 1) {
-    track.innerHTML += track.innerHTML;
-    [...track.children].slice(track.children.length / 2).forEach(li => li.setAttribute('aria-hidden', 'true'));
-    track.parentElement.classList.add('moving');
-  }
-}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FoodEstablishment","name":"serving cheese","url":"https://servingcheese.com/","image":"https://servingcheese.com/images/serving-cheese-social.png","logo":"https://servingcheese.com/images/serving-cheese-logo.png","description":"Themed cheese and charcuterie boards and grazing tables for parties around DC, Northern Virginia, and Maryland.","servesCuisine":"Charcuterie","areaServed":["Washington, DC","Northern Virginia","Maryland"],"founder":{"@type":"Person","name":"Kendra Lee","url":"https://www.kendrahlee.com/"},"sameAs":["https://www.instagram.com/servingcheese/","https://www.kendrahlee.com/","https://social-lee.com"]}
 </script>
 <meta name="theme-color" content="#3d1029">
 <link rel="icon" href="images/serving-cheese-favicon.png" type="image/png">
@@ -35,8 +29,8 @@
       <li><a href="#boards">the boards</a></li>
       <li><a href="#events">events</a></li>
       <li><a href="#menu">menu</a></li>
-      <li><a href="#sourdough">sourdough</a></li>
       <li><a href="#how">how it works</a></li>
+      <li><a href="#sourdough">sourdough</a></li>
     </ul>
     <a class="btn" href="#order">order a board</a>
   </div>
@@ -121,30 +115,6 @@
     </div>
   </section>
 
-  <section class="section dough" id="sourdough" aria-labelledby="dough-title">
-    <div class="wrap">
-      <div class="dough-card">
-        <svg class="loaf" viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="118" rx="96" ry="14" fill="#2a1420" opacity=".18"/><path d="M14 96 C14 44 58 18 110 18 C162 18 206 44 206 96 C206 112 192 118 110 118 C28 118 14 112 14 96Z" fill="#e8a75a" stroke="#2a1420" stroke-width="4"/><path d="M50 60 C70 48 90 46 108 52 M96 44 C118 34 142 36 160 50 M128 66 C146 58 166 62 178 72" fill="none" stroke="#fff3df" stroke-width="7" stroke-linecap="round"/><g fill="#2a1420"><circle cx="60" cy="88" r="2.6"/><circle cx="84" cy="98" r="2.6"/><circle cx="118" cy="92" r="2.6"/><circle cx="150" cy="100" r="2.6"/><circle cx="170" cy="86" r="2.6"/><circle cx="96" cy="76" r="2.6"/><circle cx="140" cy="78" r="2.6"/></g></svg>
-        <div class="dough-copy">
-          <p class="dough-kicker">a little something extra</p>
-          <h2 id="dough-title"><span class="sparkle">serving<i class="s1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i><i class="s2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i><i class="s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i></span> sourdough</h2>
-          <p>small-batch, handmade sourdough baked by george from his organic, 10-year-old starter. made to go right next to your board, or to keep all to yourself. add loaves to any order, and ask about custom loaves.</p>
-          <ul class="dough-facts"><li>small batch</li><li>handmade</li><li>organic</li><li>10-year-old starter</li></ul>
-          <div class="dough-price"><b>$12</b> a loaf <span>2 loaf minimum, 5 loaf max</span></div>
-          <ul class="crusts" aria-label="loaf styles">
-            <li>classic</li><li>whole wheat</li><li>poppy seed</li><li>sesame seed</li><li>rolled oat</li>
-          </ul>
-          <div class="dip">
-            <div class="dip-head"><b>+ dipping oil</b><span>$3 each, optional</span></div>
-            <p>seasoned olive oil for dunking. pick your flavor:</p>
-            <ul class="crusts dip-list" aria-label="dipping oil flavors">
-              <li>italian herb</li><li>garlic + rosemary</li><li>parmesan + black pepper</li><li>chili + garlic</li><li>balsamic swirl</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="how" aria-labelledby="touch-title">
     <div class="wrap">
@@ -195,6 +165,31 @@
   </div>
 </section>
 
+  <section class="section dough" id="sourdough" aria-labelledby="dough-title">
+    <div class="wrap">
+      <div class="dough-card">
+        <svg class="loaf" viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="118" rx="96" ry="14" fill="#2a1420" opacity=".18"/><path d="M14 96 C14 44 58 18 110 18 C162 18 206 44 206 96 C206 112 192 118 110 118 C28 118 14 112 14 96Z" fill="#e8a75a" stroke="#2a1420" stroke-width="4"/><path d="M50 60 C70 48 90 46 108 52 M96 44 C118 34 142 36 160 50 M128 66 C146 58 166 62 178 72" fill="none" stroke="#fff3df" stroke-width="7" stroke-linecap="round"/><g fill="#2a1420"><circle cx="60" cy="88" r="2.6"/><circle cx="84" cy="98" r="2.6"/><circle cx="118" cy="92" r="2.6"/><circle cx="150" cy="100" r="2.6"/><circle cx="170" cy="86" r="2.6"/><circle cx="96" cy="76" r="2.6"/><circle cx="140" cy="78" r="2.6"/></g></svg>
+        <div class="dough-copy">
+          <p class="dough-kicker">add-on: a little something extra</p>
+          <h2 id="dough-title"><span class="sparkle">serving<i class="s1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i><i class="s2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i><i class="s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i></span> sourdough</h2>
+          <p>small-batch, handmade sourdough baked by george from his organic, 10-year-old starter. made to go right next to your board, or to keep all to yourself. add loaves to any order, and ask about custom loaves.</p>
+          <ul class="dough-facts"><li>small batch</li><li>handmade</li><li>organic</li><li>10-year-old starter</li></ul>
+          <div class="dough-price"><b>$12</b> a loaf <span>2 loaf minimum, 5 loaf max</span></div>
+          <ul class="crusts" aria-label="loaf styles">
+            <li>classic</li><li>whole wheat</li><li>poppy seed</li><li>sesame seed</li><li>rolled oat</li>
+          </ul>
+          <div class="dip">
+            <div class="dip-head"><b>+ dipping oil</b><span>$3 each, optional</span></div>
+            <p>seasoned olive oil for dunking. pick your flavor:</p>
+            <ul class="crusts dip-list" aria-label="dipping oil flavors">
+              <li>italian herb</li><li>garlic + rosemary</li><li>parmesan + black pepper</li><li>chili + garlic</li><li>balsamic swirl</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 <section class="section order" id="order" aria-labelledby="order-title">
   <div class="wrap">
     <h2 id="order-title">ready to be <span class="sparkle">served?<i class="s1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i><i class="s2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i><i class="s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i></span></h2>
@@ -226,6 +221,12 @@
   const step = () => { const sl = g.querySelector('.slide'); return sl ? sl.getBoundingClientRect().width + 20 : 300; };
   document.querySelector('.prev').addEventListener('click', () => g.scrollBy({ left: -step(), behavior: 'smooth' }));
   document.querySelector('.next').addEventListener('click', () => g.scrollBy({ left: step(), behavior: 'smooth' }));
+  const track = document.querySelector('.love-track');
+  if (track && track.children.length > 1) {
+    track.innerHTML += track.innerHTML;
+    [...track.children].slice(track.children.length / 2).forEach(li => li.setAttribute('aria-hidden', 'true'));
+    track.parentElement.classList.add('moving');
+  }
   g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); g.scrollBy({ left: step(), behavior: 'smooth' }); } if (e.key === 'ArrowLeft') { e.preventDefault(); g.scrollBy({ left: -step(), behavior: 'smooth' }); } });
 }
 </script>
