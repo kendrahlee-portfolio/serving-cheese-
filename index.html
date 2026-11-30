@@ -69,10 +69,10 @@
       </div>
       <div class="gallery" tabindex="0" aria-label="board photos">
         <figure class="slide"><img src="images/tree-cuterie.jpg" alt="Board arranged as a Christmas tree from cucumbers, cheese, tomatoes, and grapes" width="1050" height="1400" loading="lazy"><span class="label">christmas: tree-cuterie</span></figure>
-        <figure class="slide"><img src="images/turkey-pear-board.jpg" alt="Thanksgiving board with a turkey made from a pear, salami, and blueberries" width="1050" height="1400" loading="lazy"><span class="label pink">thanksgiving: gobble gobble</span></figure>
-        <figure class="slide"><img src="images/easter-board.jpg" alt="Easter board with macarons, salami roses, and a chocolate bunny" width="1284" height="1305" loading="lazy"><span class="label">easter: some bunny loves you</span></figure>
+        <figure class="slide"><img src="images/pretzel-board.jpg" alt="Round board with soft pretzels, salami, blue cheese, pistachios, and pickles" width="1050" height="1400" loading="lazy"><span class="label pink">the pretzel situation</span></figure>
+        <figure class="slide"><img src="images/turkey-pear-board.jpg" alt="Thanksgiving board with a turkey made from a pear, salami, and blueberries" width="1050" height="1400" loading="lazy"><span class="label">thanksgiving: gobble gobble</span></figure>
         <figure class="slide"><img src="images/holiday-cookie-board.jpg" alt="Holiday board with decorated cookies, grapes, salami, raspberries, and cheeses" width="1400" height="1050" loading="lazy"><span class="label pink">cookies + cheese</span></figure>
-        <figure class="slide"><img src="images/pretzel-board.jpg" alt="Round board with soft pretzels, salami, blue cheese, pistachios, and pickles" width="1050" height="1400" loading="lazy"><span class="label">the pretzel situation</span></figure>
+        <figure class="slide"><img src="images/easter-board.jpg" alt="Easter board with macarons, salami roses, and a chocolate bunny" width="1284" height="1305" loading="lazy"><span class="label">easter: some bunny loves you</span></figure>
         <figure class="slide"><img src="images/pretzel-round-board.jpg" alt="Round board with pretzels, salami, radishes, olives, and mustards" width="1284" height="1285" loading="lazy"><span class="label pink">pretzels + mustard</span></figure>
       </div>
       <div class="gal-nav"><button class="arrow prev" type="button" aria-label="previous photo">&larr;</button><button class="arrow next" type="button" aria-label="next photo">&rarr;</button></div>
@@ -219,6 +219,28 @@
     catch (e) { cb.textContent = 'kendrahlee@gmail.com'; }
     setTimeout(() => { cb.textContent = 'copy email'; }, 2400);
   });
+  // hero polaroids: swipe (or tap a side photo) to bring the next one front and center
+  const stack = document.querySelector('.polas');
+  const polas = stack ? [...stack.querySelectorAll('.pola')] : [];
+  if (polas.length === 3) {
+    const spots = ['p1', 'p2', 'p3']; // center, left, right
+    const place = () => polas.forEach((f, i) => { f.classList.remove(...spots); f.classList.add(spots[i]); });
+    const turn = step => { // step 1: right photo comes in; step -1: left photo comes in
+      if (step > 0) polas.unshift(polas.pop()); else polas.push(polas.shift());
+      // polas[0] = center, [1] = left, [2] = right
+      place();
+    };
+    let sx = null, sy = 0;
+    stack.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+    stack.addEventListener('pointerup', e => {
+      if (sx === null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) { turn(dx < 0 ? 1 : -1); return; }
+      const f = e.target.closest('.pola');
+      if (f && f !== polas[0]) turn(f === polas[2] ? 1 : -1);
+    });
+    stack.addEventListener('pointercancel', () => { sx = null; });
+  }
   const g = document.querySelector('.gallery');
   const step = () => { const sl = g.querySelector('.slide'); return sl ? sl.getBoundingClientRect().width + 20 : 300; };
   document.querySelector('.prev').addEventListener('click', () => g.scrollBy({ left: -step(), behavior: 'smooth' }));
