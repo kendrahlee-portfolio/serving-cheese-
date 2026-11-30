@@ -32,7 +32,7 @@
       <li><a href="#how">how it works</a></li>
       <li><a href="#sourdough">sourdough</a></li>
     </ul>
-    <a class="btn" href="#order">order a board</a>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdXFSWaJl8AN6X_CvTy7FdJQQkGm2VWgCIadsjOHr0b9WCenw/viewform" target="_blank" rel="noopener">order a board</a>
   </div>
 </nav>
 
@@ -43,7 +43,7 @@
         <h1>boards that <em><span class="sparkle">serve.<i class="s1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i><i class="s2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i><i class="s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i></span></em></h1>
         <p class="lede">themed cheese and charcuterie boards and grazing tables, handmade for parties all over the dmv.</p>
         <div class="actions">
-          <a class="btn pink" href="#order">order a board</a>
+          <a class="btn pink" href="https://docs.google.com/forms/d/e/1FAIpQLSdXFSWaJl8AN6X_CvTy7FdJQQkGm2VWgCIadsjOHr0b9WCenw/viewform" target="_blank" rel="noopener">order a board</a>
           <a class="btn light" href="#boards">see the boards</a>
         </div>
       </div>
@@ -191,10 +191,10 @@
 <section class="section order" id="order" aria-labelledby="order-title">
   <div class="wrap">
     <h2 id="order-title">ready to be <span class="sparkle">served?<i class="s1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i><i class="s2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i><i class="s3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/></svg></i></span></h2>
-    <p>Send the date, headcount, and which board you're eyeing. I'll reply with ideas and a quote.</p>
+    <p>fill out the quick order form with your date, headcount, and which board you're eyeing. i'll reply with ideas and a quote.</p>
     <div class="actions">
-      <a class="btn" href="mailto:kendrahlee@gmail.com?subject=serving%20cheese%20order%20request">email to order</a>
-      <button class="btn light copy" type="button">copy email</button>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdXFSWaJl8AN6X_CvTy7FdJQQkGm2VWgCIadsjOHr0b9WCenw/viewform" target="_blank" rel="noopener">order a board</a>
+      <a class="btn light" href="mailto:kendrahlee@gmail.com?subject=serving%20cheese%20question">email me</a>
     </div>
     <p class="mail">kendrahlee@gmail.com · <a href="https://www.instagram.com/servingcheese/" target="_blank" rel="noopener" style="color: inherit">@servingcheese</a> on instagram</p>
   </div>
@@ -229,12 +229,6 @@
   lb.querySelector('.lb-close').addEventListener('click', closePhoto);
   lb.addEventListener('click', e => { if (e.target === lb) closePhoto(); });
   document.querySelectorAll('.gallery .slide').forEach(f => f.addEventListener('click', () => openPhoto(f)));
-  const cb = document.querySelector('.copy');
-  if (cb) cb.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText('kendrahlee@gmail.com'); cb.textContent = 'copied. talk soon!'; }
-    catch (e) { cb.textContent = 'kendrahlee@gmail.com'; }
-    setTimeout(() => { cb.textContent = 'copy email'; }, 2400);
-  });
   // hero polaroids: swipe (or tap a side photo) to bring the next one front and center
   const stack = document.querySelector('.polas');
   const polas = stack ? [...stack.querySelectorAll('.pola')] : [];
