@@ -235,12 +235,50 @@
       set += originals.length;
     }
     [...track.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
-    track.style.setProperty('--love-dur', Math.round(set * 14) + 's');
-    // touch and hold pauses the reviews; let go to resume
-    const hold = () => vp.classList.add('held');
-    const release = () => vp.classList.remove('held');
-    vp.addEventListener('touchstart', hold, { passive: true });
-    ['touchend', 'touchcancel'].forEach(ev => vp.addEventListener(ev, release));
+    // auto-scroll; swipe or drag to move it either way, hold to pause
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let half = track.scrollWidth / 2;
+    const base = calm ? 0 : half / (set * 14); // px per second
+    let pos = 0, dir = -1, speed = -base, dragging = false, hovered = false;
+    let startX = 0, startPos = 0, lastX = 0, lastT = 0, vel = 0, last = performance.now();
+    const wrap = () => { while (pos <= -half) pos += half; while (pos > 0) pos -= half; };
+    const tick = now => {
+      const dt = Math.min((now - last) / 1000, .05); last = now;
+      if (!dragging) {
+        const target = hovered ? 0 : dir * base;
+        speed += (target - speed) * Math.min(1, dt * 2.5); // ease momentum back to cruising speed
+        pos += speed * dt;
+      }
+      wrap();
+      track.style.transform = 'translate3d(' + pos + 'px,0,0)';
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    vp.addEventListener('pointerdown', e => {
+      dragging = true; vp.classList.add('dragging');
+      startX = lastX = e.clientX; startPos = pos; lastT = performance.now(); vel = 0;
+      try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    vp.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const now = performance.now(), dt = Math.max(now - lastT, 1);
+      vel = vel * .6 + ((e.clientX - lastX) / dt * 1000) * .4;
+      lastX = e.clientX; lastT = now;
+      pos = startPos + (e.clientX - startX);
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false; vp.classList.remove('dragging');
+      if (performance.now() - lastT > 120) vel = 0; // held still before letting go
+      if (Math.abs(lastX - startX) > 8 && Math.abs(vel) > 30) dir = vel > 0 ? 1 : -1;
+      speed = Math.max(-2500, Math.min(2500, vel)) || 0;
+    };
+    ['pointerup', 'pointercancel'].forEach(ev => vp.addEventListener(ev, end));
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      vp.addEventListener('mouseenter', () => { hovered = true; });
+      vp.addEventListener('mouseleave', () => { hovered = false; });
+    }
+    addEventListener('resize', () => { half = track.scrollWidth / 2; });
     vp.addEventListener('contextmenu', e => e.preventDefault());
   }
   g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); g.scrollBy({ left: step(), behavior: 'smooth' }); } if (e.key === 'ArrowLeft') { e.preventDefault(); g.scrollBy({ left: -step(), behavior: 'smooth' }); } });
