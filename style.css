@@ -257,8 +257,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; marg
 .events-copy .events-note { font-weight: 800; color: var(--fig); }
 .events-copy .btn { margin-top: 12px; }
 .events-photos { position: relative; display: flex; align-items: flex-start; }
-.events-photos .slide { flex: none; }
-.ev-main { width: min(360px, 62%); transform: rotate(-3deg); z-index: 1; }
-.ev-side { width: min(250px, 44%); margin-left: -40px; margin-top: 90px; transform: rotate(4deg); z-index: 2; }
+.events-photos { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.events-photos .slide { flex: none; cursor: pointer; transition: width .45s cubic-bezier(.2,.7,.2,1), margin .45s cubic-bezier(.2,.7,.2,1), transform .45s cubic-bezier(.2,.7,.2,1); }
+.events-photos img { -webkit-user-drag: none; pointer-events: none; }
+.ev-main { order: 0; width: min(360px, 62%); transform: rotate(-3deg); z-index: 2; }
+.ev-side { order: 1; width: min(250px, 44%); margin-left: -40px; margin-top: 90px; transform: rotate(4deg); z-index: 1; }
 .ev-side img { aspect-ratio: 9/14; }
 @media (max-width: 800px) { .events-grid { grid-template-columns: 1fr; } .ev-main { width: 60%; } .ev-side { width: 46%; margin-left: -24px; margin-top: 60px; } }
