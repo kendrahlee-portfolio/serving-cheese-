@@ -236,6 +236,12 @@
     }
     [...track.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
     track.style.setProperty('--love-dur', Math.round(set * 14) + 's');
+    // touch and hold pauses the reviews; let go to resume
+    const hold = () => vp.classList.add('held');
+    const release = () => vp.classList.remove('held');
+    vp.addEventListener('touchstart', hold, { passive: true });
+    ['touchend', 'touchcancel'].forEach(ev => vp.addEventListener(ev, release));
+    vp.addEventListener('contextmenu', e => e.preventDefault());
   }
   g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); g.scrollBy({ left: step(), behavior: 'smooth' }); } if (e.key === 'ArrowLeft') { e.preventDefault(); g.scrollBy({ left: -step(), behavior: 'smooth' }); } });
 }
