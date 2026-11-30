@@ -224,9 +224,17 @@
   document.querySelector('.next').addEventListener('click', () => g.scrollBy({ left: step(), behavior: 'smooth' }));
   const track = document.querySelector('.love-track');
   if (track && track.children.length > 1) {
-    track.innerHTML += track.innerHTML;
-    [...track.children].slice(track.children.length / 2).forEach(li => li.setAttribute('aria-hidden', 'true'));
-    track.parentElement.classList.add('moving');
+    const vp = track.parentElement;
+    vp.classList.add('moving');
+    const originals = [...track.children];
+    // repeat the reviews until one set is wider than the screen, then double it for a seamless loop
+    let set = originals.length, guard = 0;
+    while (track.scrollWidth < vp.clientWidth + 40 && guard++ < 10) {
+      originals.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+      set += originals.length;
+    }
+    [...track.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+    track.style.setProperty('--love-dur', Math.round(set * 14) + 's');
   }
   g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); g.scrollBy({ left: step(), behavior: 'smooth' }); } if (e.key === 'ArrowLeft') { e.preventDefault(); g.scrollBy({ left: -step(), behavior: 'smooth' }); } });
 }
