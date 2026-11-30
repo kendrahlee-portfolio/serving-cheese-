@@ -114,7 +114,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; marg
 .boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 64px); list-style: none; margin: 0 0 clamp(44px, 6vw, 72px); padding: 0; }
 .boards li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 20px 0; border-bottom: 2px dashed rgba(255,255,255,.25); }
 .boards h3 { font-size: 32px; color: var(--pink); }
-.boards .for { align-self: center; font-weight: 800; color: var(--honey); white-space: nowrap; }
+.boards .for { align-self: center; font-weight: 800; color: var(--honey); white-space: nowrap; text-align: right; }
+.boards .for b { display: block; color: #fff; font-weight: 700; font-size: 15px; margin-top: 2px; }
 .boards p { grid-column: 1 / -1; margin: 0; color: #f1d6e4; }
 .big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .tag { background: var(--paper); color: var(--ink); border: 2.5px solid #000; border-radius: 20px; padding: 26px 24px 24px; box-shadow: 6px 6px 0 var(--pink); transform: rotate(var(--r, 0deg)); transition: transform .3s; }
@@ -129,7 +130,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; marg
 .touches li { background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 22px 20px; box-shadow: 4px 4px 0 var(--honey); }
 .touches b { display: block; font: 400 24px/1.1 var(--display); color: var(--pink); margin-bottom: 6px; }
 .touches span { color: var(--muted); font-size: 15.5px; }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; list-style: none; margin: clamp(48px, 7vw, 80px) 0 0; padding: 0; counter-reset: s; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; list-style: none; margin: 34px 0 0; padding: 0; counter-reset: s; }
 .steps li { counter-increment: s; position: relative; padding: 26px 22px 22px 22px; background: var(--blush); border-radius: 18px; border: 2px solid var(--ink); }
 .steps li::before { content: counter(s); position: absolute; top: -22px; left: 18px; width: 46px; height: 46px; border-radius: 50%; background: var(--pink); color: #fff; border: 2px solid var(--ink); display: grid; place-items: center; font: 400 22px/1 var(--display); }
 .steps h3 { font: 800 20px/1.2 var(--sans); margin: 10px 0 6px; }
